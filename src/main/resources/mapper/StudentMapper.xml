@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.daiwenhao.innovationcreditbackend.dao.StudentMapper">
+    
+    <!-- 基础SQL片段 -->
+    <sql id="Base_Column_List">
+        s.id, s.student_id, s.name, s.college_id, c.name as college_name, s.major, s.class_name, s.grade, s.status, s.total_credit as totalCredit
+    </sql>
+    
+    <!-- 根据ID查询学生信息（包含学院名称） -->
+    <select id="selectStudentVOById" resultType="com.daiwenhao.innovationcreditbackend.entity.vo.StudentVO">
+        SELECT
+            <include refid="Base_Column_List" />
+        FROM
+            student s
+        LEFT JOIN
+            college c ON s.college_id = c.id
+        WHERE
+            s.id = #{id}
+    </select>
+    
+    <!-- 根据学号查询学生信息（包含学院名称） -->
+    <select id="selectStudentVOByStudentId" resultType="com.daiwenhao.innovationcreditbackend.entity.vo.StudentVO">
+        SELECT
+            <include refid="Base_Column_List" />
+        FROM
+            student s
+        LEFT JOIN
+            college c ON s.college_id = c.id
+        WHERE
+            s.student_id = #{studentId}
+    </select>
+    
+    <!-- 查询所有学生信息（包含学院名称） -->
+    <select id="selectAllStudentVO" resultType="com.daiwenhao.innovationcreditbackend.entity.vo.StudentVO">
+        SELECT
+            <include refid="Base_Column_List" />
+        FROM
+            student s
+        LEFT JOIN
+            college c ON s.college_id = c.id
+    </select>
+    
+    <!-- 根据学院ID查询学生信息（包含学院名称） -->
+    <select id="selectStudentVOByCollegeId" resultType="com.daiwenhao.innovationcreditbackend.entity.vo.StudentVO">
+        SELECT
+            <include refid="Base_Column_List" />
+        FROM
+            student s
+        LEFT JOIN
+            college c ON s.college_id = c.id
+        WHERE
+            s.college_id = #{collegeId}
+    </select>
+    
+    <!-- 批量查询学生信息（包含学院名称） -->
+    <select id="selectStudentVOByBatch" resultType="com.daiwenhao.innovationcreditbackend.entity.vo.StudentVO">
+        SELECT
+            <include refid="Base_Column_List" />
+        FROM
+            student s
+        LEFT JOIN
+            college c ON s.college_id = c.id
+        WHERE
+            1=1
+        <if test="collegeId != null">
+            AND s.college_id = #{collegeId}
+        </if>
+        <if test="major != null and major != ''">
+            AND s.major = #{major}
+        </if>
+        <if test="className != null and className != ''">
+            AND s.class_name = #{className}
+        </if>
+    </select>
+</mapper>
